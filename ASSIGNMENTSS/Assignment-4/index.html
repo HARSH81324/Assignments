@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Online Movie Ticket Booking</title>
+</head>
+
+<body>
+
+    <h1>Online Movie Ticket Booking System</h1>
+
+    <script>
+
+        console.log("Starting Movie Ticket Booking...");
+
+        let booking = new Promise(function(resolve, reject) {
+
+            setTimeout(function() {
+
+                let seatsAvailable = true;
+
+                if (seatsAvailable) {
+                    resolve("1. Seats Available");
+                } else {
+                    reject("No Seats Available");
+                }
+
+            }, 2000);
+
+        });
+
+        booking
+            .then(function(message) {
+
+                console.log(message);
+                document.body.innerHTML += "<p>" + message + "</p>";
+
+                return "2. Payment Processed Successfully";
+
+            })
+            .then(function(message) {
+
+                console.log(message);
+                document.body.innerHTML += "<p>" + message + "</p>";
+
+                return "3. Movie Booking Confirmed";
+
+            })
+            .then(function(message) {
+
+                console.log(message);
+                document.body.innerHTML += "<p>" + message + "</p>";
+
+                return "4. Movie Ticket Generated";
+
+            })
+            .then(function(message) {
+
+                console.log(message);
+                document.body.innerHTML += "<p>" + message + "</p>";
+                document.body.innerHTML += "<h2>Booking Completed Successfully!</h2>";
+
+            })
+            .catch(function(error) {
+
+                console.log("Error:", error);
+                document.body.innerHTML += "<p>Error: " + error + "</p>";
+
+            });
+
+    </script>
+
+</body>
+
+</html>
